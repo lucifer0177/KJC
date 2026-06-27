@@ -1,0 +1,383 @@
+{% comment %}
+  Shopify Slideshow Section for Kiara Jewels / Upakarna
+  Add this file to your theme in Sections/shopify-slideshow.liquid
+{% endcomment %}
+
+<div class="shopify-slideshow-container" id="slideshow-{{ section.id }}" aria-label="Featured promotions">
+  <!-- CSS Styling -->
+  <style>
+    #slideshow-{{ section.id }} {
+      --color-white: #ffffff;
+      --color-black: #121212;
+      --color-accent: #004F3D; /* Custom Upakarna Forest Green Accent */
+      --color-accent-light: #e8f5e9;
+      --color-border: #f0f0f0;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      
+      position: relative;
+      width: 100%;
+      background-color: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      overflow: hidden;
+      font-family: var(--font-family);
+      margin: 0;
+      padding: 0;
+    }
+    
+    #slideshow-{{ section.id }} .slideshow-wrapper {
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 768px) {
+      #slideshow-{{ section.id }} .slideshow-wrapper {
+        min-height: 280px;
+        padding: 50px 80px;
+      }
+    }
+
+    /* Slides track and slides */
+    #slideshow-{{ section.id }} .slides-track {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Entire slide is modernly styled as direct clickable link */
+    #slideshow-{{ section.id }} .slide-item {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      text-decoration: none !important;
+      color: var(--color-black) !important;
+      cursor: pointer !important;
+      outline: none;
+    }
+
+    #slideshow-{{ section.id }} .slide-item.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* Badges */
+    #slideshow-{{ section.id }} .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background-color: var(--color-accent-light);
+      color: var(--color-accent);
+      border: 1px solid #c8e6c9;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Headlines */
+    #slideshow-{{ section.id }} .slide-headline {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-black);
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      margin: 0 0 12px 0;
+      max-width: 800px;
+    }
+
+    @media (min-width: 768px) {
+      #slideshow-{{ section.id }} .slide-headline {
+        font-size: 36px;
+      }
+    }
+
+    /* Subtext */
+    #slideshow-{{ section.id }} .slide-subtext {
+      font-size: 13px;
+      font-weight: 300;
+      color: #555555;
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+      max-width: 600px;
+      letter-spacing: 0.02em;
+    }
+
+    @media (min-width: 768px) {
+      #slideshow-{{ section.id }} .slide-subtext {
+        font-size: 15px;
+      }
+    }
+
+    /* Subtle View link cue */
+    #slideshow-{{ section.id }} .slide-view-cue {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    #slideshow-{{ section.id }} .slide-item:hover .slide-view-cue {
+      text-decoration: underline;
+    }
+
+    /* Navigation Arrows */
+    #slideshow-{{ section.id }} .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e0e0e0;
+      color: var(--color-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    #slideshow-{{ section.id }} .nav-button:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    #slideshow-{{ section.id }} .prev-btn {
+      left: 10px;
+    }
+
+    #slideshow-{{ section.id }} .next-btn {
+      right: 10px;
+    }
+
+    @media (min-width: 768px) {
+      #slideshow-{{ section.id }} .prev-btn {
+        left: 24px;
+      }
+      #slideshow-{{ section.id }} .next-btn {
+        right: 24px;
+      }
+    }
+
+    #slideshow-{{ section.id }} .nav-arrow-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Dot indicators */
+    #slideshow-{{ section.id }} .dots-indicator-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    #slideshow-{{ section.id }} .indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #slideshow-{{ section.id }} .indicator-dot.active {
+      width: 24px;
+      background-color: var(--color-accent);
+      border-radius: 4px;
+    }
+
+    /* Interactive stars decoration */
+    .gilded-spark {
+      position: absolute;
+      opacity: 0.03;
+      font-size: 64px;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+
+  <!-- HTML Slides Body -->
+  <div class="slideshow-wrapper">
+    <!-- Star Background Accents -->
+    <div class="gilded-spark" style="right: 5%; top: 15%;">✦</div>
+    <div class="gilded-spark" style="left: 5%; bottom: 15%;">✦</div>
+
+    <!-- Directional Navigation Arrows (Stops propagation so clicks on arrow don't trigger the slide link) -->
+    <button class="nav-button prev-btn" aria-label="Previous promo slide" onclick="event.stopPropagation();">
+      <svg class="nav-arrow-icon" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    
+    <button class="nav-button next-btn" aria-label="Next promo slide" onclick="event.stopPropagation();">
+      <svg class="nav-arrow-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+
+    <div class="slides-track">
+      <!-- SLIDE 1: NEW ARRIVALS -->
+      <a href="/collections/new-arrivals" class="slide-item active" data-index="0">
+        <span class="slide-badge">Fresh Drops</span>
+        <h2 class="slide-headline">New Arrivals</h2>
+        <p class="slide-subtext">Explore our latest handcrafted releases, designed for everlasting everyday wear ✦</p>
+        <span class="slide-view-cue">View Collection &rarr;</span>
+      </a>
+
+      <!-- SLIDE 2: TRIO BOX -->
+      <a href="/collections/trio-box" class="slide-item" data-index="1">
+        <span class="slide-badge">Signature Sets</span>
+        <h2 class="slide-headline">Trio Box</h2>
+        <p class="slide-subtext">Elevated curation — mix and match your three absolute favorites in one premium gift vault ✦</p>
+        <span class="slide-view-cue">View Collection &rarr;</span>
+      </a>
+
+      <!-- SLIDE 3: FAB FOUR -->
+      <a href="/collections/fab-four" class="slide-item" data-index="2">
+        <span class="slide-badge">Ultimate Styling</span>
+        <h2 class="slide-headline">Fab Four</h2>
+        <p class="slide-subtext">The perfect stacking essentials. Hypoallergenic, sweat-proof, and designed to wear 24/7 ✦</p>
+        <span class="slide-view-cue">View Collection &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Dot Controls -->
+  <div class="dots-indicator-row">
+    <button class="indicator-dot active" data-slide-to="0" aria-label="Go to slide 1" onclick="event.stopPropagation();"></button>
+    <button class="indicator-dot" data-slide-to="1" aria-label="Go to slide 2" onclick="event.stopPropagation();"></button>
+    <button class="indicator-dot" data-slide-to="2" aria-label="Go to slide 3" onclick="event.stopPropagation();"></button>
+  </div>
+
+  <!-- Pure Vanilla Javascript Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('slideshow-{{ section.id }}');
+      if (!container) return;
+
+      const slides = container.querySelectorAll('.slide-item');
+      const dots = container.querySelectorAll('.indicator-dot');
+      const prevBtn = container.querySelector('.prev-btn');
+      const nextBtn = container.querySelector('.next-btn');
+      
+      let currentIndex = 0;
+      let intervalId = null;
+      let isHovered = false;
+
+      function updateSlide(index) {
+        // Safe index wrap
+        if (index >= slides.length) index = 0;
+        if (index < 0) index = slides.length - 1;
+
+        currentIndex = index;
+
+        // Hide other slides, show active with subtle cross-fade state transition
+        slides.forEach((slide, idx) => {
+          if (idx === currentIndex) {
+            slide.classList.add('active');
+          } else {
+            slide.classList.remove('active');
+          }
+        });
+
+        // Set active dot styles
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+
+      function startAutoplay() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(() => {
+          if (!isHovered) {
+            updateSlide(currentIndex + 1);
+          }
+        }, 3000); // Updated speed: 3 seconds interval
+      }
+
+      function stopAutoplay() {
+        if (intervalId) clearInterval(intervalId);
+      }
+
+      // Action Handlers
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateSlide(currentIndex - 1);
+        startAutoplay(); // Reset autoplay timer on manual click
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateSlide(currentIndex + 1);
+        startAutoplay(); // Reset autoplay timer on manual click
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateSlide(idx);
+          startAutoplay();
+        });
+      });
+
+      // Hover controls pause
+      container.addEventListener('mouseenter', () => {
+        isHovered = true;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        isHovered = false;
+      });
+
+      // Initialize
+      startAutoplay();
+    });
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Gallery Slideshow",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Aesthetic Slideshow Customizer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Gallery Slideshow",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

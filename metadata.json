@@ -1,0 +1,6 @@
+{
+  "name": "Kiara Jewels CBE",
+  "description": "Kiara Jewels CBE - Design-first, production-grade luxury jewellery e-commerce platform offering premium minimal jewellery, custom styles, active tracking, and client-centric features.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
